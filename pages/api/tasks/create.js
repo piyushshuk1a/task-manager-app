@@ -1,11 +1,18 @@
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 import Task from "../../../models/Task";
+import { encrypt } from "../../../lib/crypto";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
   }
+  const task = new Task({
+    userId,
+    title,
+    description: description ? encrypt(description) : "",
+    status: status || "pending",
+  });
 
   try {
     // Connect to MongoDB

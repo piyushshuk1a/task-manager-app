@@ -23,9 +23,12 @@ export default function Dashboard() {
 
   const fetchTasks = async () => {
     try {
-      const res = await fetch("/api/tasks/list", {
-        credentials: "include",
-      });
+      const res = await fetch("/api/tasks/list", { credentials: "include" });
+      if (res.status === 401) {
+        // not authenticated
+        window.location.href = "/login";
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
         setTasks(data.tasks);

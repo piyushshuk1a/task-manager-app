@@ -57,7 +57,13 @@ export default async function handler(req, res) {
     // Set HTTP-only cookie
     res.setHeader(
       "Set-Cookie",
-      `token=${token}; HttpOnly; Path=/; Max-Age=3600; SameSite=Strict`,
+      cookie.serialize("token", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "Strict",
+        path: "/",
+        maxAge: 60 * 60, // 1 hour
+      }),
     );
 
     // Return success

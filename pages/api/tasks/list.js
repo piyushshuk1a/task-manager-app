@@ -1,12 +1,26 @@
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
 import Task from "../../../models/Task";
+import { decrypt } from "../../../lib/crypto";
 
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ message: "Method not allowed" });
   }
-
+  const tasksClean = tasks.map((t) => {
+    const obj = t.toObject ? t.toObject() : JSON.parse(JSON.stringify(t));
+    obj.description = obj.description ? decrypt(obj.description) : "";
+    return obj;
+  });
+  res
+    .status(200)
+    .json({
+      tasks: tasksClean,
+      total,
+      page: pageNum,
+      limit: limitNum,
+      totalPages,
+    });
   try {
     // Connect to MongoDB
     if (!mongoose.connections[0].readyState) {
